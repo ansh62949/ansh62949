@@ -22,12 +22,14 @@ Open to AI/LLM Engineering and Software Engineering roles.</i>
 
 ## 👋 About
 
-I build **agentic AI systems** and the **distributed backends** they run on. My projects pair a Java/Spring Boot core with Python/FastAPI AI services, and I ship them with Kubernetes and CI/CD.
+I build **AI/ML applications and backend systems**, with a growing focus on deep learning, LLM fine-tuning and agentic AI. I work with Python and PyTorch for model development, and Java/Spring Boot and FastAPI for building application backends.
 
-- 🤖 **AI:** LangGraph StateGraphs, hybrid RAG (Qdrant + pgvector), MCP servers, human-in-the-loop agents
-- ⚙️ **Backend:** event-driven services with Kafka, Redis GEO, STOMP WebSockets, JWT security
-- ☸️ **Infra:** 5-service Kubernetes cluster, GitHub Actions CI/CD publishing to GHCR
-- 💬 **Ask me about:** LangGraph, Kafka event streams, RAG pipelines, Spring Boot / FastAPI architecture
+- 🧠 **Deep Learning & Fine-tuning:** PyTorch, model fine-tuning, LoRA, QLoRA, Supervised Fine-Tuning (SFT)
+- 🤖 **Generative AI:** LLMs, LangGraph, multi-agent workflows, prompt engineering, RAG and MCP
+- 🧪 **AI/ML Engineering:** Python, model experimentation, training workflows, evaluation and inference
+- ⚙️ **Backend Engineering:** Java, Spring Boot, FastAPI, REST APIs, JWT, PostgreSQL, Redis and Kafka
+- ☸️ **Deployment:** Basic Kubernetes and GitHub Actions CI/CD
+- 💬 **Ask me about:** PyTorch, LLM fine-tuning, LoRA/QLoRA, LangGraph, Spring Boot and FastAPI
 
 <br/>
 
@@ -226,16 +228,19 @@ flowchart TD
 
 | | |
 |:--|:--|
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| **🧠 Deep Learning & Model Fine-tuning** | <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/Deep_Learning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/Model_Fine--Tuning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/QLoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/Supervised_Fine--Tuning_(SFT)-30363D?style=flat-square"/> |
 | **🤖 Agents & Orchestration** | <img src="https://img.shields.io/badge/LangGraph_StateGraph-1C3C3C?style=flat-square"/> <img src="https://img.shields.io/badge/Multi--Agent_Systems-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/Human--in--the--Loop-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/MCP-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square"/> |
 | **🔎 RAG & Retrieval** | <img src="https://img.shields.io/badge/Hybrid_Retrieval_(RRF)-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square"/> <img src="https://img.shields.io/badge/pgvector_(HNSW)-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Postgres_Full--Text_Search-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Embeddings-0d1117?style=flat-square"/> |
-| **🧠 LLMs & Prompting** | <img src="https://img.shields.io/badge/Groq_(Llama_3.3_70B)-F55036?style=flat-square"/> <img src="https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white"/> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white"/> <img src="https://img.shields.io/badge/LLM_Routing_%26_Fallback-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/Prompt_Engineering-0d1117?style=flat-square"/> |
-| **🧪 Deep Learning & Fine-tuning** | <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/Fine--Tuning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/QLoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/SFT-30363D?style=flat-square"/> |
-| **⚡ AI Services (Python)** | <img src="https://skillicons.dev/icons?i=py,fastapi&perline=8"/>   <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white"/> |
-| **⚙️ Backend (Java)** | <img src="https://skillicons.dev/icons?i=java,spring,maven&perline=8"/> <img src="https://img.shields.io/badge/Spring_Security_%2B_JWT-6DB33F?style=flat-square&logo=springsecurity&logoColor=white"/> <img src="https://img.shields.io/badge/WebSockets_(STOMP)-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/REST_%2B_Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black"/> |
+| **💬 LLMs & Prompt Engineering** | <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square"/> <img src="https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white"/> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white"/> <img src="https://img.shields.io/badge/LLM_Routing_%26_Fallback-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/Prompt_Engineering-0d1117?style=flat-square"/> |
+| **⚡ AI Services (Python)** | <img src="https://skillicons.dev/icons?i=py,fastapi&perline=8"/> <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white"/> |
+| **⚙️ Backend Engineering (Java)** | <img src="https://skillicons.dev/icons?i=java,spring,maven&perline=8"/> <img src="https://img.shields.io/badge/Spring_Security_%2B_JWT-6DB33F?style=flat-square&logo=springsecurity&logoColor=white"/> <img src="https://img.shields.io/badge/WebSockets_(STOMP)-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/REST_%2B_Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black"/> |
 | **🔀 Distributed Systems** | <img src="https://skillicons.dev/icons?i=kafka,redis&perline=8"/> <img src="https://img.shields.io/badge/Event--Driven_Architecture-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/Microservices-0d1117?style=flat-square"/> |
-| **🗄️ Databases** | <img src="https://skillicons.dev/icons?i=postgres,mysql&perline=8"/> |
-| **☸️ Deployment** | <img src="https://skillicons.dev/icons?i=kubernetes,githubactions&perline=8"/> <img src="https://img.shields.io/badge/CI%2FCD_%2B_GHCR-0d1117?style=flat-square"/> |
-
+| **🗄️ Databases** | <img src="https://skillicons.dev/icons?i=postgres,mongodb&perline=8"/> |
+| **☸️ Deployment & CI/CD** | <img src="https://img.shields.io/badge/Kubernetes_(Basics)-326CE5?style=flat-square&logo=kubernetes&logoColor=white"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/> |
 </div>
 
 <br/>
