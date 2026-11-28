@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=venom&color=0:0d1117,50:3a2a00,100:FFB000&height=230&section=header&text=Ansh%20Pathak&fontSize=62&fontColor=ffffff&fontAlignY=38&desc=AI%20%26%20Backend%20Engineer&descAlignY=58&descSize=22&animation=fadeIn" width="100%"/>
 
@@ -32,6 +32,21 @@ I build **agentic AI systems** and the **distributed backends** they run on. My 
 <br/>
 
 ## 🚀 Featured projects
+
+### 🥗 Nutrify: Indian Food Intelligence & Nutrition Estimation Platform
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/> <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/> <img src="https://img.shields.io/badge/Fine--Tuning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LoRA%20%2F%20QLoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/SFT-30363D?style=flat-square"/>
+
+An Indian Food Intelligence and Nutrition Estimation Platform being developed to help users understand the nutritional composition of Indian meals through food-image analysis. The intended workflow combines food identification, portion estimation, structured nutrition data and user corrections.
+
+- **Nutrition pipeline:** structured Indian food taxonomy, nutrition lookup and quantity-based nutrition calculations.
+- **Application:** React frontend and FastAPI backend with food search, meal analysis and correction workflows.
+- **Fine-tuning workflows:** PyTorch-based experimentation and notebooks covering fine-tuning, LoRA, QLoRA and supervised fine-tuning (SFT).
+- **Current status:** the application supports mock-mode workflows; reliable real-image food recognition and portion estimation are still under development.
+
+[**Code**](https://github.com/ansh62949/Nutrify)
+
+<br/>
 
 ### 🚗 HerRide: women-only ride-hailing platform
 <img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white"/> <img src="https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white"/> <img src="https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white"/> <img src="https://img.shields.io/badge/Redis_GEO-DC382D?style=flat-square&logo=redis&logoColor=white"/> <img src="https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black"/>
@@ -214,6 +229,7 @@ flowchart TD
 | **🤖 Agents & Orchestration** | <img src="https://img.shields.io/badge/LangGraph_StateGraph-1C3C3C?style=flat-square"/> <img src="https://img.shields.io/badge/Multi--Agent_Systems-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/Human--in--the--Loop-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/MCP-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square"/> |
 | **🔎 RAG & Retrieval** | <img src="https://img.shields.io/badge/Hybrid_Retrieval_(RRF)-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square"/> <img src="https://img.shields.io/badge/pgvector_(HNSW)-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Postgres_Full--Text_Search-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Embeddings-0d1117?style=flat-square"/> |
 | **🧠 LLMs & Prompting** | <img src="https://img.shields.io/badge/Groq_(Llama_3.3_70B)-F55036?style=flat-square"/> <img src="https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white"/> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white"/> <img src="https://img.shields.io/badge/LLM_Routing_%26_Fallback-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/Prompt_Engineering-0d1117?style=flat-square"/> |
+| **🧪 Deep Learning & Fine-tuning** | <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/Fine--Tuning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/QLoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/SFT-30363D?style=flat-square"/> |
 | **⚡ AI Services (Python)** | <img src="https://skillicons.dev/icons?i=py,fastapi&perline=8"/>   <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white"/> |
 | **⚙️ Backend (Java)** | <img src="https://skillicons.dev/icons?i=java,spring,maven&perline=8"/> <img src="https://img.shields.io/badge/Spring_Security_%2B_JWT-6DB33F?style=flat-square&logo=springsecurity&logoColor=white"/> <img src="https://img.shields.io/badge/WebSockets_(STOMP)-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/REST_%2B_Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black"/> |
 | **🔀 Distributed Systems** | <img src="https://skillicons.dev/icons?i=kafka,redis&perline=8"/> <img src="https://img.shields.io/badge/Event--Driven_Architecture-0d1117?style=flat-square"/> <img src="https://img.shields.io/badge/Microservices-0d1117?style=flat-square"/> |
@@ -247,9 +263,4 @@ flowchart TD
 <div align="center">
 
 <br/>
-
-<i>Building resilient backends and intelligent agentic workflows.</i>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFB000,100:0d1117&height=110&section=footer" width="100%"/>
-
 </div>
