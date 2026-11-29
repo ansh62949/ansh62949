@@ -35,16 +35,49 @@ I build **AI/ML applications and backend systems**, with a growing focus on deep
 
 ## 🚀 Featured projects
 
-### 🥗 Nutrify: Indian Food Intelligence & Nutrition Estimation Platform
+### 🥗 Nutrify: Indian food intelligence and nutrition estimation
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/> <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/> <img src="https://img.shields.io/badge/Fine--Tuning-6E56CF?style=flat-square"/> <img src="https://img.shields.io/badge/LoRA%20%2F%20QLoRA-FFB000?style=flat-square&labelColor=0d1117"/> <img src="https://img.shields.io/badge/SFT-30363D?style=flat-square"/>
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/> <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black"/> <img src="https://img.shields.io/badge/Pydantic_V2-E92063?style=flat-square&logo=pydantic&logoColor=white"/> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/> <img src="https://img.shields.io/badge/LoRA%20%2F%20QLoRA%20(prepared)-FFB000?style=flat-square&labelColor=0d1117"/>
 
-An Indian Food Intelligence and Nutrition Estimation Platform being developed to help users understand the nutritional composition of Indian meals through food-image analysis. The intended workflow combines food identification, portion estimation, structured nutrition data and user corrections.
+A full-stack platform that turns a photo of an Indian meal into dishes, portion estimates and nutrition with honest uncertainty ranges. The app, nutrition engine and correction flow are built and tested. Real image recognition plugs in through model adapters and is waiting on GPU access.
 
-- **Nutrition pipeline:** structured Indian food taxonomy, nutrition lookup and quantity-based nutrition calculations.
-- **Application:** React frontend and FastAPI backend with food search, meal analysis and correction workflows.
-- **Fine-tuning workflows:** PyTorch-based experimentation and notebooks covering fine-tuning, LoRA, QLoRA and supervised fine-tuning (SFT).
-- **Current status:** the application supports mock-mode workflows; reliable real-image food recognition and portion estimation are still under development.
+```mermaid
+flowchart LR
+    UI["React 18 + Vite<br/>upload · results · corrections"] -->|REST| SEC
+
+    subgraph API["FastAPI backend"]
+        direction TB
+        SEC["Image validation · SSRF guard<br/>CORS · rate limit"]
+        PIPE["Meal analysis pipeline"]
+        SEC --> PIPE
+    end
+
+    PIPE -->|"MODEL_MODE"| AD{{"Model adapters"}}
+    AD --> M["Mock<br/>demo mode"]
+    AD --> V["Qwen2.5-VL<br/>via vLLM"]
+    AD --> R["Remote GPU<br/>or local PyTorch"]
+    M & V & R -->|"dish candidates"| NUT
+
+    NUT["Taxonomy → portion →<br/>nutrition → uncertainty"]
+    NUT -.-> DB[("72 dishes<br/>IFCT-based records")]
+    NUT -->|"ranges per item and meal"| UI
+    UI -->|"user corrections"| NUT
+
+    classDef svc fill:#FFB000,stroke:#B37A00,color:#0d1117;
+    classDef data fill:#1f6feb,stroke:#0b3d91,color:#ffffff;
+    classDef ext fill:#30363d,stroke:#6e7681,color:#ffffff;
+    class SEC,PIPE,NUT svc;
+    class DB data;
+    class UI,AD,M,V,R ext;
+```
+
+- **Deterministic nutrition:** calories and macros come from `per 100 g × grams / 100` over a 72-dish Indian food taxonomy, so the model only decides *what* the food is and *roughly how much*.
+- **Honest uncertainty:** every item and meal total carries a range that combines record variance, portion uncertainty and recognition confidence.
+- **Pluggable AI backends:** mock, Qwen2.5-VL via vLLM, remote GPU service or local PyTorch share one adapter interface and switch with a single environment variable.
+- **Human in the loop:** the `/correct` endpoint recalculates totals when the user edits a dish or its weight.
+- **Hardened and tested:** SSRF protection, image validation, CORS allowlist and rate limiting, plus unit and API test suites, a nutrition-data audit script and GitHub Actions CI.
+- **Fine-tuning (prepared):** LoRA/QLoRA training scripts and notebooks are ready, and GPU training runs are still pending.
+- **Current status:** the app runs end to end in demo mode on a CPU. Real image recognition and portion estimation are still under development.
 
 [**Code**](https://github.com/ansh62949/Nutrify)
 
