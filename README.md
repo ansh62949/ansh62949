@@ -36,38 +36,7 @@ I build **AI/ML applications and backend systems**, with a focus on practical mo
 
 ## 🚀 Featured projects
 
-### 🥗 Nutrify — Indian food intelligence and nutrition estimation
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/> <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React"/> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/> <img src="https://img.shields.io/badge/Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Transformers"/> <img src="https://img.shields.io/badge/PEFT_%2F_QLoRA-FFB000?style=flat-square&labelColor=0d1117" alt="PEFT and QLoRA"/> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-
-An Indian-food nutrition application with a React frontend and FastAPI backend. The application combines a food taxonomy and IFCT-based nutrition records with portion editing and recalculation. Its default demo mode uses a mock vision adapter; the fine-tuned Qwen experiment is separate from the application runtime.
-
-```mermaid
-flowchart LR
-    UI["React UI<br/>Upload · Results · Corrections"] -->|REST| API["FastAPI backend"]
-    API --> VAL["Image validation"]
-    VAL --> MODE{"Configured vision adapter"}
-    MODE --> MOCK["Mock demo adapter"]
-    MODE --> OTHER["Separate vision integrations"]
-    MOCK --> PIPE["Meal pipeline"]
-    OTHER -. "adapter integrations; not the fine-tuned app model" .-> PIPE
-    PIPE --> TAX["Food taxonomy"]
-    TAX --> NUT["IFCT-based nutrition calculation"]
-    NUT --> OUT["Nutrition estimates and ranges"]
-    OUT --> UI
-    UI -->|"Dish / weight correction"| NUT
-```
-
-- **Nutrition calculation:** calculates energy and macronutrients from per-100 g food records scaled by the selected portion weight, using a 72-dish Indian-food taxonomy.
-- **Correction workflow:** the `/correct` API accepts dish and weight edits and recalculates the meal totals.
-- **Model experimentation:** fine-tuned `Qwen2.5-VL-3B-Instruct` using 4-bit NF4 QLoRA, PEFT and LoRA on a Tesla T4.
-- **Evaluation:** on a 125-image, 40-class holdout, Qwen constrained-decoding accuracy increased from **29.6% to 56.0%** after fine-tuning. A CLIP linear probe reached **66.4%** on the same holdout.
-- **Evaluation caveat:** labels were keyword-derived from recipe titles, the images were single-dish thumbnails, and the experiment used one seed. These results do not establish multi-dish or portion-estimation accuracy on real meal photographs.
-- **Runtime status:** the default demo adapter returns a fixed sample meal and does not perform image recognition. The fine-tuned Qwen adapter is not integrated into the application.
-
-[**Source code**](https://github.com/ansh62949/Nutrify)
-
-<br/>
 
 ### 🚗 HerRide — women-focused ride-hailing MVP
 
