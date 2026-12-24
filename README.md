@@ -1,4 +1,4 @@
-![Ansh Pathak, AI and Backend Engineer: local AI systems, agent workflows and distributed backends](assets/profile-banner.svg)
+![Ansh Pathak, AI and Backend Engineer: local AI systems, agent workflows and distributed backends](profile-banner.svg)
 
 [**Portfolio**](https://portfolio-zhir.vercel.app/) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/anshpathak/) &nbsp;·&nbsp; [**LeetCode**](https://leetcode.com/u/ansh62949/) &nbsp;·&nbsp; [**Email**](mailto:ansh62949@gmail.com)
 
