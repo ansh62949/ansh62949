@@ -1,205 +1,211 @@
- 
-<div align="center">
+![Ansh Pathak, AI and Backend Engineer: local AI systems, agent workflows and distributed backends](assets/profile-banner.svg)
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0d1117,50:3a2a00,100:FFB000&height=230&section=header&text=Ansh%20Pathak&fontSize=62&fontColor=ffffff&fontAlignY=38&desc=AI%20%26%20Backend%20Engineer&descAlignY=58&descSize=22&animation=fadeIn" width="100%" alt="Ansh Pathak profile banner"/>
+[**Portfolio**](https://portfolio-zhir.vercel.app/) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/anshpathak/) &nbsp;·&nbsp; [**LeetCode**](https://leetcode.com/u/ansh62949/) &nbsp;·&nbsp; [**Email**](mailto:ansh62949@gmail.com)
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=20&pause=1000&color=FFB000&center=true&vCenter=true&width=720&lines=LangGraph+%C2%B7+Multi-Agent+Workflows+%C2%B7+Hybrid+RAG;Spring+Boot+%C2%B7+Apache+Kafka+%C2%B7+Redis+GEO;FastAPI+%C2%B7+pgvector+%C2%B7+Qdrant+%C2%B7+MCP;PyTorch+%C2%B7+QLoRA+%C2%B7+Model+Evaluation" alt="Rotating technology highlights"/>
+## About me
 
-<br/><br/>
+I am a final-year Computer Science (Artificial Intelligence) student at GL Bajaj Institute of Technology and Management, graduating in 2027.
 
-<a href="https://portfolio-zhir.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-FFB000?style=for-the-badge&logo=vercel&logoColor=0B0D10" alt="Portfolio"/></a>
-<a href="https://www.linkedin.com/in/anshpathak/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://leetcode.com/u/ansh62949/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
-<a href="mailto:ansh62949@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+I build LLM applications and backend services with Python, FastAPI, Java and Spring Boot. My interests are local LLM inference, RAG, agent workflows, distributed systems and model fine-tuning.
 
-<br/><br/>
+I am open to AI Engineer, Backend Engineer and Software Engineer roles.
 
-<i>B.Tech in Computer Science (Artificial Intelligence) · GL Bajaj Institute of Technology and Management · 2023–2027<br/>
-Open to AI/LLM Engineering and Software Engineering opportunities.</i>
+## Featured projects
 
-</div>
-
-<br/>
-
-## 👋 About
-
-I build **AI/ML applications and backend systems**, with a focus on practical model experimentation, LLM-powered workflows, and API-driven products. I work with Python and PyTorch for model development and evaluation, and Java/Spring Boot and FastAPI for backend engineering.
-
-- 🧠 **ML & Model Fine-tuning:** PyTorch, Transformers, CLIP, Qwen2.5-VL, PEFT, LoRA and QLoRA
-- 🤖 **Generative AI:** LangGraph, multi-agent workflows, RAG, hybrid retrieval, embeddings and MCP
-- ⚙️ **Backend Engineering:** Java, Spring Boot, Python, FastAPI, REST APIs, JWT and asynchronous services
-- 🗄️ **Data & Messaging:** PostgreSQL, pgvector, Qdrant, Apache Kafka and Redis GEO
-- ☸️ **Developer Tools:** Docker, Kubernetes manifests, GitHub Actions, Git and Linux
-- 💬 **Areas I enjoy discussing:** model evaluation, fine-tuning, agent workflows, retrieval systems and backend architecture
-
-<br/>
-
-## 🚀 Featured projects
-
-
-
-### 🚗 HerRide — women-focused ride-hailing MVP
-
-<img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21"/> <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/> <img src="https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white" alt="Apache Kafka"/> <img src="https://img.shields.io/badge/Redis_GEO-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis GEO"/> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/> <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React"/>
-
-A ride-hailing MVP focused on women riders, with trip management, driver discovery, safety workflows and an admin dispatch interface.
-
-```mermaid
-flowchart TB
-    subgraph CLIENTS["React clients"]
-        RIDER["Rider interface"]
-        DRIVER["Driver interface"]
-        ADMIN["Admin safety / dispatch board"]
-    end
-
-    subgraph BACKEND["Spring Boot backend"]
-        AUTH["Spring Security<br/>JWT for REST APIs"]
-        TRIP["Trip and matching services"]
-        SAFETY["Safety / SOS workflows"]
-        WS["STOMP messaging"]
-    end
-
-    REDIS[("Redis GEO<br/>drivers:geo")]
-    KAFKA[["Kafka event processing"]]
-    DB[("PostgreSQL")]
-
-    RIDER --> AUTH
-    DRIVER --> AUTH
-    ADMIN -.-> WS
-    AUTH --> TRIP
-    AUTH --> SAFETY
-    TRIP --> REDIS
-    TRIP --> DB
-    TRIP --> KAFKA
-    SAFETY --> DB
-    SAFETY --> KAFKA
-```
-
-- **Backend services:** implemented trip and driver workflows using Java 21, Spring Boot, PostgreSQL and REST APIs.
-- **Proximity search:** used Redis GEO with the `drivers:geo` key to find nearby drivers; the nearby-driver endpoint defaults to a 5 km radius, while trip matching uses a 10 km search radius.
-- **Driver matching:** implemented a weighted matching flow using driver proximity and other driver attributes; see the service implementation for the scoring logic.
-- **Event-driven workflows:** integrated Kafka for trip lifecycle events and related asynchronous processing.
-- **Authentication:** implemented JWT-based REST authentication with refresh-token rotation.
-- **Location-data qualification:** the current frontend demonstration sends simulated coordinates around Delhi; it should not be interpreted as live device-GPS tracking. STOMP/WebSocket authorization is not enforced to the same standard as the REST API.
-
-[**Source code**](https://github.com/ansh62949/Herride) · [**Live demo**](https://herride-six.vercel.app/) · [**Swagger**](https://herride.onrender.com/swagger-ui.html)
-
-<br/>
-
-### 🤖 PRSense AI — repository-aware pull-request review
-
-<img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square" alt="LangGraph"/> <img src="https://img.shields.io/badge/pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="pgvector"/> <img src="https://img.shields.io/badge/GitHub_Webhooks-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub webhooks"/>
-
-A pull-request review application that combines a Spring Boot orchestration service with a Python FastAPI analysis service. The analysis workflow uses LangGraph and repository context retrieved from PostgreSQL/pgvector.
-
-```mermaid
-flowchart LR
-    GH["GitHub PR event"] --> WH["Spring Boot webhook endpoint"]
-    UI["Web application"] --> SB["Spring Boot API"]
-    WH --> SB
-    SB -->|"REST request"| FA["FastAPI analysis service"]
-    FA --> PREP["Prepare PR context"]
-    PREP --> AGENTS["LangGraph review workflow"]
-    AGENTS <--> PG[("PostgreSQL + pgvector")]
-    AGENTS --> SYN["Merge findings and synthesize summary"]
-    SYN --> CB["Result callback"]
-    CB --> SB
-```
-
-- **Two-service architecture:** Spring Boot handles application APIs, webhook intake and persistence, while FastAPI runs the AI review workflow.
-- **Repository-aware retrieval:** stores code-context embeddings in PostgreSQL/pgvector and retrieves relevant repository context for review.
-- **Agent orchestration:** uses LangGraph stages to prepare pull-request context, execute review agents, merge findings and synthesize a summary.
-- **Conditional analysis:** the workflow includes core review agents and additional specialists selected according to the changed code.
-- **Integration design:** the services communicate through direct HTTP requests and callbacks rather than a durable message queue.
-- **Security qualification:** GitHub webhook signature verification is not implemented in the reviewed controller. Do not send sensitive production webhook traffic to this endpoint without adding verification and appropriate callback protection.
-- **Telemetry qualification:** UI token/cost indicators are not authoritative measured usage metrics.
-
-[**Source code**](https://github.com/ansh62949/prsense-ai) · [**Live demo**](https://prsense-ai.vercel.app/) · [**Spring Boot Swagger**](https://prsense-ai-1.onrender.com/swagger-ui/index.html) · [**FastAPI docs**](https://prsense-ai.onrender.com/docs)
-
-<br/>
-
-### 📬 FlowInbox AI — agentic email workspace
-
-<img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square" alt="LangGraph"/> <img src="https://img.shields.io/badge/MCP-6E56CF?style=flat-square" alt="MCP"/> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/> <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square" alt="Qdrant"/> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/> <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes"/>
-
-[![CI](https://github.com/ansh62949/FlowInbox/actions/workflows/ci.yml/badge.svg)](https://github.com/ansh62949/FlowInbox/actions/workflows/ci.yml)
-[![CD](https://github.com/ansh62949/FlowInbox/actions/workflows/cd.yml/badge.svg)](https://github.com/ansh62949/FlowInbox/actions/workflows/cd.yml)
-
-An AI-assisted email workspace that uses LangGraph workflows to analyze email threads, retrieve relevant context and prepare replies. Consequential actions are gated by human approval.
-
-```mermaid
-flowchart TB
-    UI["React frontend"] -->|"REST"| API["FastAPI backend"]
-    API --> GRAPH["LangGraph workflow"]
-    GRAPH --> ANALYSIS["Email analysis and reply drafting"]
-    GRAPH --> RAG["Hybrid retrieval"]
-    RAG --> VEC[("Qdrant dense retrieval")]
-    RAG --> SQL[("PostgreSQL ILIKE keyword search")]
-    VEC --> FUSION["Reciprocal Rank Fusion"]
-    SQL --> FUSION
-    FUSION --> GRAPH
-    GRAPH --> APPROVAL{"Human approval"}
-    APPROVAL -->|"Approved action"| TOOLS["Email / calendar tools"]
-    APPROVAL -->|"Needs review"| PENDING["Pending approval request"]
-    MCP["MCP tools<br/>HTTP and stdio"] -.-> API
-```
-
-- **Agent workflow:** orchestrates email understanding, planning, tool execution and response generation using LangGraph.
-- **Hybrid retrieval:** combines dense Qdrant vector retrieval with PostgreSQL `ILIKE` keyword matching and merges ranked results using Reciprocal Rank Fusion (RRF).
-- **Human-in-the-loop actions:** sending email and consequential calendar operations require an explicit approval step before execution.
-- **Needs-reply classification:** produces a decision with confidence, reason and urgency fields.
-- **MCP integration:** exposes tools through HTTP and stdio transports; SSE transport is not implemented.
-- **Provider configuration:** supports Groq as the default provider and Gemini as an alternate provider, according to the configured provider selection.
-- **Isolation and tests:** includes user-scoped access and approval-related tests. The backend test run reported 17 passing tests.
-- **Deployment configuration:** includes Docker/Kubernetes manifests and GitHub Actions workflows. Redis is present in infrastructure configuration but is not used as an active application cache or broker; current vector-store clients are configured in memory and should not be described as durable persistent storage.
-
-[**Source code**](https://github.com/ansh62949/FlowInbox) · [**Live demo**](https://flow-inbox.vercel.app/) · [**Full-stack deployment**](https://flowinbox-f93i.onrender.com)
-
-<br/>
-
-## 🛠️ Tech stack
-
-| Area | Technologies |
-|---|---|
-| **Languages** | Python, Java, JavaScript, SQL |
-| **ML & Deep Learning** | PyTorch, Transformers, Qwen2.5-VL, CLIP, PEFT, LoRA, QLoRA, 4-bit quantization |
-| **LLMs & Agents** | LangGraph, agent workflows, prompt engineering, MCP, human-in-the-loop workflows |
-| **RAG & Retrieval** | Hybrid retrieval, embeddings, Reciprocal Rank Fusion, Qdrant, pgvector |
-| **Backend Engineering** | Spring Boot, Spring Security, FastAPI, REST APIs, asynchronous services, JWT |
-| **Databases & Messaging** | PostgreSQL, Apache Kafka, Redis GEO |
-| **DevOps & Tools** | Docker, Kubernetes manifests, GitHub Actions, CI workflows, Git, Linux |
-| **Testing & Quality** | Pytest, unittest, Ruff, JUnit (project-level usage) |
-
-<br/>
-
-## 🏆 Achievements & certifications
-
-- 🌍 **Hack the Globe 2025 (GlobalSpark):** selected for Round 2.
-- 🧩 **Problem solving:** solved 400+ DSA problems across LeetCode and Codeforces.
-- 🤗 **Hugging Face:** Agents Course — Certificate of Excellence (21 September 2026).
-- 💻 **Claude Academy:** Claude Code in Action (23 September 2026).
-- 🛡️ **Palo Alto Networks Cybersecurity Academy:** Network Security Fundamentals (28 March 2026).
-- 🏢 **Walmart Global Tech:** Advanced Software Engineering Job Simulation, Forage (20 February 2025).
-- 🏢 **Hewlett Packard Enterprise:** Software Engineering Job Simulation, Forage (20 February 2025).
-
-<br/>
-
-## 📊 GitHub activity
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=ansh62949&show_icons=true&theme=tokyonight&hide_border=true&border_radius=10" width="48%" alt="GitHub statistics"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ansh62949&layout=compact&theme=tokyonight&hide_border=true&border_radius=10" width="48%" alt="Most used languages"/>
-
-<img src="https://streak-stats.demolab.com?user=ansh62949&theme=tokyonight&hide_border=true&border_radius=10" alt="GitHub contribution streak"/>
-
-</div>
+| Project | Focus | Core stack |
+| :--- | :--- | :--- |
+| [HerRide](#01--herride) | Ride-hailing backend | Spring Boot, Redis GEO, Kafka |
+| [GuideHarbor](#02--guideharbor) | Local document retrieval | llama.cpp, Qdrant, FastAPI |
+| [PRSense AI](#03--prsense-ai) | Pull-request review | LangGraph, pgvector |
+| [FlowInbox AI](#04--flowinbox-ai) | Email workflows | LangGraph, hybrid RAG, MCP |
 
 ---
 
-<div align="center">
+### 01 — HerRide
 
-<i>Building practical AI systems and reliable backend applications, one iteration at a time.</i>
+**A women-focused ride-hailing MVP with rider, driver and admin interfaces.**
 
-</div>
+**Problem:** matching women riders with verified women drivers, with safety workflows around each trip.
 
+![Java 21](https://img.shields.io/badge/Java_21-17181B?style=flat-square&logo=openjdk&logoColor=FFB000) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-17181B?style=flat-square&logo=springboot&logoColor=FFB000) ![Redis GEO](https://img.shields.io/badge/Redis_GEO-17181B?style=flat-square&logo=redis&logoColor=FFB000) ![Kafka](https://img.shields.io/badge/Kafka-17181B?style=flat-square&logo=apachekafka&logoColor=FFB000) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17181B?style=flat-square&logo=postgresql&logoColor=FFB000) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000)
+
+- **Driver discovery:** Redis GEO search over `drivers:geo`; trip matching looks within 10 km.
+- **Weighted matching:** verified, online women drivers are scored on distance (40%), rating (30%), acceptance rate (20%) and idle time (10%).
+- **Trip lifecycle:** Kafka events cover request, acceptance, status, completion and cancellation, with local Spring events as a fallback.
+- **Authentication:** stateless JWT security for REST APIs with refresh-token rotation.
+- **Safety:** SOS alerts, trusted contacts and ride sharing.
+
+```mermaid
+flowchart TB
+    subgraph clients["React clients"]
+        rider["Rider"]
+        driver["Driver"]
+        admin["Admin"]
+    end
+    subgraph backend["Spring Boot"]
+        security["Spring Security<br/>JWT"]
+        trips["Trip and matching services"]
+        sos["SOS workflows"]
+        stomp["STOMP broker"]
+    end
+    redis[("Redis GEO")]
+    db[("PostgreSQL")]
+    kafka[["Kafka"]]
+
+    rider --> security
+    driver --> security
+    admin --> security
+    security --> trips
+    security --> sos
+    trips --> redis
+    trips --> db
+    trips <--> kafka
+    sos --> db
+    sos --> kafka
+    stomp -.-> clients
+```
+
+**Limitations:** the frontend demo uses simulated coordinates around Delhi, not live GPS. WebSocket paths are not JWT-protected in the way the REST API is.
+
+[Repository](https://github.com/ansh62949/Herride) · [Live demo](https://herride-six.vercel.app/) · [API docs](https://herride.onrender.com/swagger-ui.html)
+
+---
+
+### 02 — GuideHarbor
+
+**A local-first reference tool that retrieves passages from your own documents and summarizes them with an on-device model.**
+
+**Problem:** approved reference material needs to stay usable where internet access is unreliable.
+
+> [!IMPORTANT]
+> Educational reference prototype. It is not a clinically validated medical system and must not be used for clinical decisions.
+
+![FastAPI](https://img.shields.io/badge/FastAPI-17181B?style=flat-square&logo=fastapi&logoColor=FFB000) ![llama.cpp](https://img.shields.io/badge/llama.cpp-17181B?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-17181B?style=flat-square) ![MiniLM](https://img.shields.io/badge/MiniLM-17181B?style=flat-square) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000) ![Docker](https://img.shields.io/badge/Docker-17181B?style=flat-square&logo=docker&logoColor=FFB000)
+
+- **CPU-oriented inference:** Ministral 3 3B (Q4_K_M GGUF) through llama.cpp, loaded only when first needed.
+- **Grounded answers:** up to three source passages are returned; below the relevance threshold, the app reports insufficient evidence instead of generating.
+- **Document management:** upload, preview, delete and re-index local Markdown and text files.
+- **Evaluation framework:** 24 synthetic questions on fictional fixtures. No measured results are published yet.
+- **Delivery:** pytest suite with mocked inference and a Docker Compose setup for the API.
+
+```mermaid
+flowchart LR
+    docs["Markdown and text files"] --> chunk["Section-level chunking"]
+    chunk --> embed["MiniLM embeddings"]
+    embed --> qdrant[("Local Qdrant")]
+    ui["React UI"] <--> api["FastAPI"]
+    api --> qdrant
+    qdrant --> gate{"Above relevance<br/>threshold?"}
+    gate -->|"Yes"| llm["Ministral 3B GGUF<br/>llama.cpp"]
+    gate -->|"No"| refuse["Insufficient evidence"]
+    llm --> api
+    refuse --> api
+```
+
+**Limitations:** replies took roughly 41–84 seconds in individual smoke tests on an i5-7300U with 8 GB RAM. A similarity score does not establish medical relevance or correctness. No authentication or PDF support.
+
+[Repository](https://github.com/ansh62949/GuideHarbor)
+
+---
+
+### 03 — PRSense AI
+
+**A repository-aware pull-request reviewer built from a Spring Boot orchestrator and a FastAPI analysis service.**
+
+**Problem:** reviewing a diff in isolation misses the conventions and context of the surrounding codebase.
+
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-17181B?style=flat-square&logo=springboot&logoColor=FFB000) ![FastAPI](https://img.shields.io/badge/FastAPI-17181B?style=flat-square&logo=fastapi&logoColor=FFB000) ![LangGraph](https://img.shields.io/badge/LangGraph-17181B?style=flat-square) ![pgvector](https://img.shields.io/badge/pgvector-17181B?style=flat-square&logo=postgresql&logoColor=FFB000) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000)
+
+- **Repository indexing:** code is chunked, embedded and retrieved from pgvector during review.
+- **Specialized agents:** static analysis, security, architecture and style always run; up to eight more are chosen from the diff content and run concurrently.
+- **Staged workflow:** LangGraph prepares context, runs agents, removes duplicate findings and writes a summary.
+- **GitHub integration:** webhook intake, result callbacks and optional posting of the review.
+
+```mermaid
+flowchart LR
+    gh["GitHub webhook"] --> spring["Spring Boot orchestration"]
+    web["React app"] --> spring
+    spring -->|"HTTP request"| fast["FastAPI analysis"]
+    index["Repository indexing"] --> pg[("pgvector")]
+    fast --> prepare["Prepare PR context"]
+    pg --> prepare
+    prepare --> agents["LangGraph review agents"]
+    agents --> merge["Aggregate findings"]
+    merge --> summary["Summarize"]
+    summary -->|"HTTP callback"| spring
+```
+
+**Limitations:** webhook signatures are not verified, so the endpoint is not safe for sensitive production traffic. There is no durable message queue. If diff retrieval falls back and finds nothing, a placeholder diff can be reviewed.
+
+[Repository](https://github.com/ansh62949/prsense-ai) · [Live demo](https://prsense-ai.vercel.app/) · [Spring API docs](https://prsense-ai-88yl.onrender.com/swagger-ui/index.html) · [FastAPI docs](https://prsense-ai-1-teia.onrender.com/docs)
+
+---
+
+### 04 — FlowInbox AI
+
+**An email and calendar workspace where agents draft and propose, and people approve.**
+
+**Problem:** triaging email takes time, but letting an agent send messages unchecked is risky.
+
+![FastAPI](https://img.shields.io/badge/FastAPI-17181B?style=flat-square&logo=fastapi&logoColor=FFB000) ![LangGraph](https://img.shields.io/badge/LangGraph-17181B?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-17181B?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-17181B?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17181B?style=flat-square&logo=postgresql&logoColor=FFB000) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000)
+
+- **Classification and drafting:** needs-reply analysis returns a decision, confidence, reason and urgency.
+- **Hybrid retrieval:** dense vector search and PostgreSQL `ILIKE` matching, merged with Reciprocal Rank Fusion.
+- **Approval gate:** sending email and creating or updating events require explicit approval.
+- **MCP tools:** exposed over HTTP and stdio.
+- **Delivery:** user-isolation and approval tests, GitHub Actions workflows and Docker and Kubernetes configuration.
+
+```mermaid
+flowchart TB
+    ui["React"] --> api["FastAPI"]
+    mcp["MCP tools<br/>HTTP and stdio"] --> api
+    api --> graph_["LangGraph workflow"]
+    graph_ --> dense[("Qdrant in-memory<br/>dense search")]
+    graph_ --> keyword[("PostgreSQL<br/>ILIKE matching")]
+    dense --> rrf["Reciprocal Rank Fusion"]
+    keyword --> rrf
+    rrf --> draft["Classify and draft"]
+    draft --> policy{"Consequential action?"}
+    policy -->|"No"| response["Response"]
+    policy -->|"Yes"| approval["Human approval"]
+    approval -->|"Approved"| execute["Email or calendar action"]
+```
+
+**Limitations:** vector data is in-memory and not persisted. Redis and a Qdrant service appear in the infrastructure configuration, but the application does not connect to either. SSE transport is not implemented.
+
+[Repository](https://github.com/ansh62949/FlowInbox) · [Live demo](https://flow-inbox.vercel.app/) · [Full-stack deployment](https://flowinbox-f93i.onrender.com)
+
+---
+
+## Engineering toolkit
+
+| Area | Used in the featured projects |
+| :--- | :--- |
+| **Languages** | Python, Java, JavaScript, SQL |
+| **AI and LLM** | LangGraph, RAG, MCP, embeddings, local inference, llama.cpp, GGUF |
+| **Backend** | Spring Boot, Spring Security, FastAPI, REST APIs, JWT, asynchronous services |
+| **Data and messaging** | PostgreSQL, pgvector, Qdrant, Redis GEO, Kafka |
+| **Infrastructure** | Docker, Kubernetes manifests, GitHub Actions, Git |
+| **Testing** | pytest, JUnit |
+
+**Model work outside these four projects:** PyTorch, Transformers, PEFT, LoRA, QLoRA and computer vision (CLIP, Qwen2.5-VL).
+
+## Achievements and learning
+
+| Date | Milestone |
+| :--- | :--- |
+| 20 Feb 2025 | **Walmart Global Tech:** Advanced Software Engineering Job Simulation (Forage) |
+| 20 Feb 2025 | **Hewlett Packard Enterprise:** Software Engineering Job Simulation (Forage) |
+| 2025 | **Hack the Globe (GlobalSpark):** selected for Round 2 |
+| 28 Mar 2026 | **Palo Alto Networks Cybersecurity Academy:** Network Security Fundamentals |
+| 21 Sep 2026 | **Hugging Face Agents Course:** Certificate of Excellence |
+| 23 Sep 2026 | **Claude Academy:** Claude Code in Action |
+| Ongoing | **Problem solving:** 400+ DSA problems across LeetCode and Codeforces |
+
+## GitHub activity
+
+![GitHub statistics for ansh62949](https://github-readme-stats.vercel.app/api?username=ansh62949&show_icons=true&hide_border=true&bg_color=0B0B0C&title_color=FFB000&icon_color=FFB000&text_color=E8E6E1) ![Most used languages for ansh62949](https://github-readme-stats.vercel.app/api/top-langs/?username=ansh62949&layout=compact&hide_border=true&bg_color=0B0B0C&title_color=FFB000&text_color=E8E6E1)
+
+![GitHub contribution streak for ansh62949](https://streak-stats.demolab.com?user=ansh62949&hide_border=true&background=0B0B0C&ring=FFB000&fire=FFB000&currStreakLabel=FFB000&currStreakNum=E8E6E1&sideNums=E8E6E1&sideLabels=E8E6E1&dates=9C9A94)
+
+![Contribution activity graph for ansh62949](https://github-readme-activity-graph.vercel.app/graph?username=ansh62949&bg_color=0B0B0C&color=E8E6E1&line=FFB000&point=FFFFFF&hide_border=true)
