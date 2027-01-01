@@ -15,7 +15,7 @@ I am open to AI Engineer, Backend Engineer and Software Engineer roles.
 | Project | Focus | Core stack |
 | :--- | :--- | :--- |
 | [HerRide](#01--herride) | Ride-hailing backend | Spring Boot, Redis GEO, Kafka |
-| [GuideHarbor](#02--guideharbor) | Local document retrieval | llama.cpp, Qdrant, FastAPI |
+| [SafeShare AI](#02--safeshare-ai) | Local data protection | LangGraph, Ollama, FastAPI |
 | [PRSense AI](#03--prsense-ai) | Pull-request review | LangGraph, pgvector |
 | [FlowInbox AI](#04--flowinbox-ai) | Email workflows | LangGraph, hybrid RAG, MCP |
 
@@ -71,40 +71,37 @@ flowchart TB
 
 ---
 
-### 02 — GuideHarbor
+### 02 — SafeShare AI
 
-**A local-first reference tool that retrieves passages from your own documents and summarizes them with an on-device model.**
+**A local-first AI assistant that detects sensitive information in authorized folders, applies sharing policies and creates verified sharing copies.**
 
-**Problem:** approved reference material needs to stay usable where internet access is unreliable.
+**Problem:** sharing project folders, spreadsheets, invoices, resumes and source code externally risks leaking credentials, personal identifiers and financial data.
 
-> [!IMPORTANT]
-> Educational reference prototype. It is not a clinically validated medical system and must not be used for clinical decisions.
+![FastAPI](https://img.shields.io/badge/FastAPI-17181B?style=flat-square&logo=fastapi&logoColor=FFB000) ![LangGraph](https://img.shields.io/badge/LangGraph-17181B?style=flat-square) ![Ollama](https://img.shields.io/badge/Ollama-17181B?style=flat-square&logo=ollama&logoColor=FFB000) ![Presidio](https://img.shields.io/badge/Presidio-17181B?style=flat-square) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000) ![Docker](https://img.shields.io/badge/Docker-17181B?style=flat-square&logo=docker&logoColor=FFB000)
 
-![FastAPI](https://img.shields.io/badge/FastAPI-17181B?style=flat-square&logo=fastapi&logoColor=FFB000) ![llama.cpp](https://img.shields.io/badge/llama.cpp-17181B?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-17181B?style=flat-square) ![MiniLM](https://img.shields.io/badge/MiniLM-17181B?style=flat-square) ![React](https://img.shields.io/badge/React-17181B?style=flat-square&logo=react&logoColor=FFB000) ![Docker](https://img.shields.io/badge/Docker-17181B?style=flat-square&logo=docker&logoColor=FFB000)
-
-- **CPU-oriented inference:** Ministral 3 3B (Q4_K_M GGUF) through llama.cpp, loaded only when first needed.
-- **Grounded answers:** up to three source passages are returned; below the relevance threshold, the app reports insufficient evidence instead of generating.
-- **Document management:** upload, preview, delete and re-index local Markdown and text files.
-- **Evaluation framework:** 24 synthetic questions on fictional fixtures. No measured results are published yet.
-- **Delivery:** pytest suite with mocked inference and a Docker Compose setup for the API.
+- **Smart intent routing:** recognized commands run deterministically in 191.0 ms avg on a 7-command synthetic suite (~98.4% lower avg latency than forced local `qwen2.5:3b` at 12,122.1 ms); ambiguous prompts escalate to optional Ollama.
+- **Hybrid detection and policies:** combines Presidio, spaCy, regex/checksum rules and database URI detection (0.9333 F1 on 7 synthetic code/config snippets) with 8 deterministic recipient-specific YAML policies.
+- **Approval-gated sharing packages:** classifies files into include, clean copy, exclude or manual review; locks `.env`, key and secret-bearing files and binds approvals to SHA-256 hashes.
+- **Sanitization and verification:** neutralizes CSV formulas, rebuilds PDFs cleanly via ReportLab and reopens generated ZIP archives to run checks before enabling download.
+- **Delivery:** 21 passing pytest tests, 2 passing Playwright E2E tests, zero npm audit vulnerabilities (`react-router-dom` 7.18.8), Docker Compose and passing GitHub Actions CI.
 
 ```mermaid
 flowchart LR
-    docs["Markdown and text files"] --> chunk["Section-level chunking"]
-    chunk --> embed["MiniLM embeddings"]
-    embed --> qdrant[("Local Qdrant")]
-    ui["React UI"] <--> api["FastAPI"]
-    api --> qdrant
-    qdrant --> gate{"Above relevance<br/>threshold?"}
-    gate -->|"Yes"| llm["Ministral 3B GGUF<br/>llama.cpp"]
-    gate -->|"No"| refuse["Insufficient evidence"]
-    llm --> api
-    refuse --> api
+    ws["Authorized folder"] --> api["FastAPI"]
+    ui["React UI"] <--> api
+    api --> router{"Smart intent<br/>router"}
+    router -->|"Recognized"| tools["Security tools"]
+    router -->|"Ambiguous"| llm["Local Ollama<br/>qwen2.5:3b"]
+    llm --> tools
+    tools --> det["Presidio + spaCy<br/>+ custom rules"]
+    det --> pol["Deterministic policy<br/>engine (8 YAML)"]
+    pol --> approve["Human approval<br/>manifest"]
+    approve --> verify["Sanitize and verify<br/>ZIP output"]
 ```
 
-**Limitations:** replies took roughly 41–84 seconds in individual smoke tests on an i5-7300U with 8 GB RAM. A similarity score does not establish medical relevance or correctness. No authentication or PDF support.
+**Limitations:** single-user loopback MVP, not enterprise DLP. Detection false negatives remain possible and passing checks does not guarantee zero sensitive data remains. Regenerated PDFs do not preserve original layout or images. No OCR, DOCX/XLSX or authentication.
 
-[Repository](https://github.com/ansh62949/GuideHarbor)
+[Repository](https://github.com/ansh62949/SafeShare-AI)
 
 ---
 
